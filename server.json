@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/omie-mcp",
+  "title": "Omie",
+  "description": "Financial & accounting management on Omie (Brazil's leading cloud ERP), payables/receivables, financ",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/omie-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_omie"
+    }
+  ]
+}

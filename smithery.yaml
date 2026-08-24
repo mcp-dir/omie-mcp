@@ -1,0 +1,34 @@
+# Smithery configuration for Omie
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_omie
+
+name: omie-mcp
+displayName: "Omie"
+description: >
+  Gestão financeira e contábil na Omie (líder de ERP em nuvem no Brasil), contas a pagar/receber, movimentos financeiros, conciliação, contas correntes, clientes/fornecedores e NF-e, via API oficial JSON (app.omie.com.br). Lê e também lança e edita contas a pagar e a receber, e anexa comprovantes e documentos aos lançamentos. Pareia com o Banco MCP pra conciliar banco × gestão. Autenticação por app_key + app_secret (gerados na conta Omie, em Configurações → Geral → API).
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/omie-mcp
+repository: https://github.com/mcp-dir/omie-mcp
+
+tags:
+  - omie
+  - brazil
+  - fin
+  - horizontal
+  - read-write
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_omie
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_omie/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
